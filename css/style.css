@@ -988,8 +988,9 @@ h4,
   box-shadow: 0 10px 20px rgba(0, 86, 163, 0.15); /* Bayangan lembut di bawahnya */
 }
 /* ==========================================================================
-   09. RESPONSIVE DESIGN (Media Queries Khusus Layout Tumpuk)
+   09. RESPONSIVE DESIGN (Media Queries Terpusat & Tumpuk)
    ========================================================================== */
+
 @media (max-width: 992px) {
   .contact-wrapper {
     grid-template-columns: 1fr;
@@ -997,16 +998,34 @@ h4,
 }
 
 @media (max-width: 768px) {
-  /* Ubah semua grid layout sisi-menyisi menjadi tumpuk bawah */
+  /* GLOBAL & TYPOGRAPHY DI HP */
+  body {
+    line-height: 1.5; /* Merapatkan spasi antar baris */
+  }
+
+  /* Mengontrol ukuran teks hero agar proporsional */
+  .hero-title {
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
+    margin-bottom: 1rem;
+  }
+
+  .hero-subtitle,
+  .page-header p {
+    font-size: clamp(0.95rem, 4vw, 1.1rem);
+    margin-bottom: 2rem;
+  }
+
+  /* LAYOUT UMUM */
   .grid-3,
   .about-grid {
     grid-template-columns: 1fr;
+    gap: 1.5rem; /* Gap diperkecil agar tidak terlalu kosong saat vertikal */
   }
 
-  /* Navbar Adjustments - Tumpuk logo di atas, menu geser di bawah */
+  /* NAVBAR: Logo di atas, menu bisa digeser secara horizontal */
   .nav-container {
     flex-direction: column;
-    padding: 10px 5%;
+    padding: 15px 5% 10px;
     height: auto;
   }
 
@@ -1018,98 +1037,169 @@ h4,
     width: 100%;
     overflow-x: auto;
     justify-content: flex-start;
-    padding-bottom: 10px;
+    padding: 0 5% 10px;
+    gap: 1.2rem;
     scrollbar-width: none;
+    scroll-snap-type: x mandatory; /* Efek snap yang elegan saat digeser */
   }
 
   .nav-links::-webkit-scrollbar {
     display: none;
   }
 
-  .nav-links li a {
-    white-space: nowrap;
+  .nav-links li {
+    scroll-snap-align: start;
   }
 
-  /* === PERBAIKAN TINGGI HEADER & HERO === */
-  /* Memotong padding atas dan bawah agar tidak terlalu memanjang ke bawah */
+  .nav-links li a {
+    white-space: nowrap;
+    font-size: 0.95rem; /* Sedikit dikecilkan */
+  }
+
+  /* HEADER & HERO SECTION */
   .hero {
     padding: 110px 5% 50px;
-    border-radius: 0 0 30px 30px;
+    border-radius: 0 0 25px 25px; /* Lengkungan sedikit dikurangi */
   }
 
   .page-header {
     padding: 100px 5% 40px;
   }
 
-  /* Section Inclusion - Fix bug parallax di HP */
+  /* INCLUSION (Parallax dimatikan agar stabil di HP) */
   .section-inclusion {
     background-attachment: scroll;
+    margin: 40px 0;
   }
 
   .inclusion-overlay {
     background: linear-gradient(
       180deg,
       rgba(0, 61, 115, 0.95) 0%,
-      rgba(0, 86, 163, 0.8) 60%,
-      rgba(0, 86, 163, 0.3) 100%
+      rgba(0, 86, 163, 0.85) 60%,
+      rgba(0, 86, 163, 0.4) 100%
     );
     text-align: center;
+    padding: 60px 5%;
   }
 
   .inclusion-text-box {
     margin: 0 auto;
   }
 
-  /* Stats & Impact pindah jadi 2 kolom */
+  /* CARDS & COMPONENTS */
+  .pilar-card,
+  .news-card,
+  .contact-form-card,
+  .visi-misi-box {
+    padding: 1.5rem; /* Ruang dalam card dipadatkan */
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Penyesuaian gambar agar tidak terlalu raksasa di HP */
+  .product-img-box {
+    height: 180px; /* Diperkecil dari 220px */
+  }
+
+  .image-placeholder {
+    height: 220px; /* Diperkecil agar proporsional */
+    border-radius: 20px;
+  }
+
+  /* Tombol membentang penuh untuk kemudahan klik (ergonomi jempol) */
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: 0.875rem 1.5rem;
+    margin: 0.5rem 0; /* Ubah margin agar rapi ke bawah */
+  }
+
   .stats-grid,
   .impact-summary-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr; /* Jadi 2 kolom */
+    gap: 1.5rem;
   }
 
   .kegiatan-item {
     flex-direction: column;
     text-align: center;
+    gap: 10px;
   }
 
-  /* === PERBAIKAN TINGGI FOOTER === */
-  /* Memotong padding footer, serta merapatkan gap antar elemen yang bertumpuk */
+  .btn-detail {
+    align-self: center; /* Menengah kan tombol detail di list kegiatan */
+  }
+
+  /* FOOTER SANGAT DIPADATKAN */
   .footer {
-    padding: 2.5rem 0 1.5rem;
+    padding: 2rem 0 1.5rem; /* Padding atas bawah dipangkas drastis */
     margin-top: 2.5rem;
-    border-radius: 25px 25px 0 0;
+    border-radius: 20px 20px 0 0;
   }
 
   .footer-grid {
     flex-direction: column;
     text-align: center;
     align-items: center;
-    gap: 1.5rem; /* Gap diperkecil dari 3rem */
+    gap: 1.2rem; /* Jarak antar blok dikecilkan */
     margin-bottom: 1.5rem;
+  }
+
+  .footer-brand p {
+    font-size: 0.9rem; /* Teks deskripsi footer dikecilkan */
+    margin: 0 auto;
   }
 
   .footer-main-nav {
     flex-direction: column;
     align-items: center;
-    gap: 1.5rem; /* Gap antar kolom menu diperkecil */
+    gap: 1rem;
+  }
+
+  .footer-links-row {
+    gap: 0.5rem; /* Jarak antar link dipadatkan */
   }
 
   .footer-contact-row p {
     justify-content: center;
+    font-size: 0.9rem;
   }
 }
 
+/* Penyesuaian Ekstrem untuk Layar Sangat Kecil (Contoh: iPhone SE) */
 @media (max-width: 480px) {
-  /* Di layar super kecil (misal iPhone SE), Stats & Impact jadi 1 kolom saja */
   .stats-grid,
   .impact-summary-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; /* Paksa jadi 1 kolom */
+    gap: 1rem;
+    padding: 1.5rem;
   }
 
-  /* Penyesuaian ekstra untuk layar super kecil agar header tidak sesak */
   .hero {
-    padding: 100px 5% 40px;
-  }
-  .page-header {
     padding: 90px 5% 30px;
+  }
+
+  .page-header {
+    padding: 80px 5% 30px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+  }
+
+  .timeline-item {
+    margin-bottom: 25px;
+  }
+
+  .footer {
+    padding: 1.5rem 0 1rem; /* Maksimal pemadatan footer */
   }
 }
